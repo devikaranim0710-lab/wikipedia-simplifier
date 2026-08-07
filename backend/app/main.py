@@ -18,8 +18,8 @@ app = FastAPI(
     version="1.0.0",
 )
 
-# Configure CORS
-origins_str = os.getenv("CORS_ORIGINS", "http://localhost:5173,http://localhost:3000,http://127.0.0.1:5173")
+# Configure CORS (defaults to allow all origins to prevent Vercel connection blocks)
+origins_str = os.getenv("CORS_ORIGINS", "*")
 origins = [o.strip() for o in origins_str.split(",") if o.strip()]
 
 app.add_middleware(
@@ -30,8 +30,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Include API Router
-app.include_router(router)
+# Include API Router with the /api prefix so it matches your frontend calls
+app.include_router(router, prefix="/api")
 
 
 @app.get("/")
