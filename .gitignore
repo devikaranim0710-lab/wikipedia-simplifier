@@ -1,0 +1,22 @@
+# Python & Virtual Environments
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.db
+*.sqlite3
+
+# Node & Frontend Build
+node_modules/
+dist/
+.build/
+
+# Environment Variables & Secrets (CRITICAL)
+.env
+.env.local
+*.env
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
