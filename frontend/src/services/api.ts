@@ -1,7 +1,10 @@
 import axios from 'axios';
 import { SearchResult, WikipediaArticle, SimplificationResult, ReadingLevel, HistoryItem } from '../types';
 
-const API_BASE = '/api';
+// Define API_BASE at the top level so all functions can access it
+const API_BASE = import.meta.env.VITE_API_URL 
+  ? `${import.meta.env.VITE_API_URL}/api` 
+  : '/api';
 
 export const api = {
   // Search Wikipedia topics
@@ -48,14 +51,11 @@ export const api = {
       { responseType: 'blob' }
     );
     
-    // Create direct download link
     const blob = new Blob([res.data], { type: 'application/pdf' });
     const url = window.URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    const API_BASE = import.meta.env.VITE_API_URL 
-  ? `${import.meta.env.VITE_API_URL}/api` 
-  : '/api';
+    const safeName = title.replace(/[^a-zA-Z0-9]/g, '_');
     link.setAttribute('download', `Wikipedia_Simplified_${safeName}.pdf`);
     document.body.appendChild(link);
     link.click();
