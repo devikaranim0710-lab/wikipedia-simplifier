@@ -53,7 +53,9 @@ export const api = {
     const url = window.URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    const safeName = title.replace(/[^a-zA-Z0-9]/g, '_');
+    const API_BASE = import.meta.env.VITE_API_URL 
+  ? `${import.meta.env.VITE_API_URL}/api` 
+  : '/api';
     link.setAttribute('download', `Wikipedia_Simplified_${safeName}.pdf`);
     document.body.appendChild(link);
     link.click();
