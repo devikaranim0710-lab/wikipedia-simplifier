@@ -10,7 +10,7 @@ export interface WikipediaArticle {
   title: string;
   wiki_url: string;
   summary: string;
-  full_content: string;
+  full_content: str;
   thumbnail_url?: string;
   word_count?: number;
 }
